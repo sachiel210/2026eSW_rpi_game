@@ -91,7 +91,8 @@ class PlayScene(Scene):
                 self.end_turn(cost, self.player.position)
 
         elif name == "B":
-            self.reset()
+            from scenes.pause_scene import PauseScene
+            return PauseScene(self)
 
         return self
 

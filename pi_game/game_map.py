@@ -10,6 +10,7 @@ class GameMap:
     def __init__(self, stage):
         self.rows = len(stage) # 열 길이 (7)
         self.cols = len(stage[0]) # 행 길이 (8)
+        self.key = None
 
         # 맵 좌상단 좌표
         self.origin_x = (W - self.cols * TILE) // 2

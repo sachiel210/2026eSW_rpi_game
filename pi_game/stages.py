@@ -14,16 +14,27 @@ class Stage:
         # 각 스테이지 끝에서 나오는 npc
         self.npc = npc
 
+# 참고용
+# P: player
+# R: Rock
+# M: Monster
+# T: ToggleSpike(시작 시 가시 튀어나옴)
+# t: ToggleSpike(시작 시 가시 들어감)
+# S: Spike(고정 가시)
+# #: Wall
+# K: key
+# L: Lock
+
 STAGES = [
     Stage(
         layout = [
-            "P.MRRS..",
-            ".###.T.S",
-            ".#...t..",
-            "R#...###",
-            "t....#.#",
-            ".....#.#",
-            "...K.L.G",
+            "P.......",
+            ".###....",
+            ".#......",
+            "R#RR.###",
+            "....R..#",
+            "..R.R###",
+            "..R....G",
         ],
         moves = 20,
     ),
