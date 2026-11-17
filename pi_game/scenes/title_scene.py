@@ -23,7 +23,9 @@ class TitleScene(Scene):
             self.selected_menu = (self.selected_menu + 1) % len(self.MENU)
         elif name == "A":
             if self.selected_menu == 0:
-                return PlayScene(0)
+                from scenes.talk_scene import TalkScene
+                from story import PROLOGUE
+                return TalkScene(PROLOGUE, PlayScene(0))
             elif self.selected_menu == 1:
                 return StageSelectScene()
             elif self.selected_menu == 2:

@@ -1,3 +1,8 @@
+from talk_flow import start_talk
+from scenes.game_over_scene import GameOverScene
+from scenes.talk_scene import TalkScene
+from story import ENDING
+
 from scenes.scene import Scene
 from game_map import GameMap
 from player import Player
@@ -62,9 +67,14 @@ class PlayScene(Scene):
     def handle(self, name):
         if self.clear and name == "A":
             if self.index + 1 < len(STAGES):
-                return PlayScene(self.index + 1)
+                pass_scene = PlayScene(self.index + 1)
             else:
-                pass
+                from scenes.title_scene import TitleScene
+                pass_scene = TalkScene(ENDING, TitleScene())
+
+            fail_scene = GameOverScene(PlayScene(self.index))
+
+            return start_talk(self.stage.talk, pass_scene, fail_scene)
 
         if name in DIRECTION and not self.clear and not self.game_over:
             target = self.player.next_position(DIRECTION[name])
