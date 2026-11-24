@@ -16,16 +16,22 @@ def wrap(pen, text, max_w):
     # 대사를 max_w 에 맞춰 여러 줄로 나눔 (띄어쓰기 기준)
     rows = []
     row = ""
+
+    # 띄어 쓰기 기준으로 단어 분리
     for word in text.split(" "):
         if row == "":
             test = word
         else:
             test = row + " " + word
+
+        # 줄바꿈
         if pen.textlength(test, font=FONT) <= max_w:
             row = test
         else:
             rows.append(row)
             row = word
+
+    # 각 문장 전달
     rows.append(row)
     return rows
 
@@ -35,6 +41,8 @@ def draw_background(img, pen, face):
     if face is not None:
         face_name, face_expression = face
         pic = portrait(face_name, face_expression)
+
+        # 실제 이미지 붙이기ChoiceScene
         img.paste(pic, (45, 4), pic)
     pen.rectangle(BOX, fill=(25, 20, 40), outline=(200, 170, 200), width=2)
 
@@ -54,6 +62,7 @@ class TalkScene(Scene):
         elif who != "me":
             self.face = (who, expression)
 
+    # A 누르면 다음 장면으로 이동
     def handle(self, name):
         if name == "A":
             self.index += 1
@@ -71,6 +80,7 @@ class TalkScene(Scene):
 
         if who is None:
             y = 160
+
         else:
             pen.text((16, 154), NAMES[who], font=NAME_FONT, fill=(255, 220, 120))
             y = 176

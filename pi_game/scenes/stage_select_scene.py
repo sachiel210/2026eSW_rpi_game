@@ -7,6 +7,7 @@ from settings import W, H, FONT_PATH, BOLD_FONT_PATH
 TITLE_FONT = ImageFont.truetype(BOLD_FONT_PATH, 26)
 MENU_FONT = ImageFont.truetype(BOLD_FONT_PATH, 26)
 
+# 스테이지 선택 화면
 class StageSelectScene(Scene):
     STAGENUM = ["I", "II", "III", "IV", "V", "EX"]
 
@@ -38,6 +39,7 @@ class StageSelectScene(Scene):
             cx = 50 + col * 70
             cy = 110 + row * 75
 
+            # EX 스테이지는 핑크색
             if self.STAGENUM[i] == "EX":
                 box_color = (230, 120, 170)
             else:
