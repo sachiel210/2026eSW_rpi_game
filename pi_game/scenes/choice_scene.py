@@ -5,7 +5,7 @@ from settings import FONT_PATH
 
 FONT = ImageFont.truetype(FONT_PATH, 14)
 
-
+# 대화에서 선택지 나오는 장면
 class ChoiceScene(Scene):
     def __init__(self, choices, face, pass_scene, fail_scene):
         self.choices = choices
@@ -19,6 +19,8 @@ class ChoiceScene(Scene):
             self.selected = (self.selected - 1) % len(self.choices)
         elif name == "DOWN":
             self.selected = (self.selected + 1) % len(self.choices)
+
+        # A 누르면 선택지 선택
         elif name == "A":
             from talk_flow import start_talk
             text, next_id = self.choices[self.selected]

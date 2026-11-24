@@ -2,6 +2,8 @@ from obstacles.obstacle import Obstacle
 
 class Lock(Obstacle):
     def kick(self, direction, is_blocked, player):
+
+        # 키 가지고 있으면 사용 후 자물쇠 삭제
         if player.has_key:
             player.has_key = False
             self.alive = False

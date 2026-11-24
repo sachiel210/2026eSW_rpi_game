@@ -6,6 +6,8 @@ from settings import W, H, FONT_PATH, BOLD_FONT_PATH
 TITLE_FONT = ImageFont.truetype(BOLD_FONT_PATH, 22)
 MENU_FONT = ImageFont.truetype(FONT_PATH, 18)
 
+# 일시정지 화면
+
 class PauseScene(Scene):
     MENU = ["계속하기", "다시하기", "타이틀로"]
 
@@ -33,11 +35,14 @@ class PauseScene(Scene):
         return self
 
     def draw(self, img, pen):
+        # 뒷 배경 그리기
         self.play_scene.draw(img, pen)
 
+        # 뒷 배경 흐리게 하기
         translucent = ImageDraw.Draw(img, "RGBA")
         translucent.rectangle((0, 0, W - 1, H - 1), fill=(0, 0, 0, 153))
 
+        # 일시정지 메뉴창 그리기
         pen.rectangle((30, 50, 209, 190), fill=(25, 20, 40), outline=(200, 170, 200), width=2)
         pen.text((W // 2, 82), "일시정지", font=TITLE_FONT, anchor="mm", fill=(255, 255, 255))
         for i, item in enumerate(self.MENU):

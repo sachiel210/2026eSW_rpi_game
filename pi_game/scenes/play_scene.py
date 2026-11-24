@@ -7,17 +7,18 @@ from scenes.scene import Scene
 from game_map import GameMap
 from player import Player
 from settings import W, H, DIRECTION
-from stages import STAGES
+from stages import STAGES, CHOSEN
 
 class PlayScene(Scene):
     def __init__(self, index):
         self.index = index
         self.stage = STAGES[index]
+        self.layout, self.max_moves = self.stage.maps[CHOSEN[index]]
         self.reset()
 
     def reset(self):
         # 게임 맵 초기화
-        self.game_map = GameMap(self.stage.layout)
+        self.game_map = GameMap(self.layout)
 
         # 장애물 상태 초기화
         self.obstacles = self.game_map.obstacles
@@ -26,7 +27,7 @@ class PlayScene(Scene):
         self.player = Player(self.game_map.player_start)
 
         # 턴 수 초기화
-        self.moves = self.stage.moves
+        self.moves = self.max_moves
 
         # 게임 클리어 여부 초기화
         self.clear = False

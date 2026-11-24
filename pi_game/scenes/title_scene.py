@@ -25,6 +25,8 @@ class TitleScene(Scene):
             if self.selected_menu == 0:
                 from scenes.talk_scene import TalkScene
                 from story import PROLOGUE
+                from stages import shuffle_maps
+                shuffle_maps()
                 return TalkScene(PROLOGUE, PlayScene(0))
             elif self.selected_menu == 1:
                 return StageSelectScene()

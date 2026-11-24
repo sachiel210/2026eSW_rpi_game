@@ -1,5 +1,6 @@
 from obstacles.rock import Rock
 
+# ROCK 상속
 class Monster(Rock):
     def on_blocked(self):
         self.alive = False
