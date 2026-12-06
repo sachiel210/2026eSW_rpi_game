@@ -64,6 +64,8 @@ class PlayScene(Scene):
     # position은 현재 플레이어 위치가 아니라 가기 위해서 미리 계산한 지점
     # 계산된 지점으로 갈 수 있는지 확인
     # passable을 이용해 지나갈 수 있는 장애물인지도 확인
+
+    # 만약 이동할 자리에 장애물이 있고, 그 장애물이 통과 불가능한 장애물이면 해당 장애물 객체를 반환
     def blocking_at(self, position):
         for ob in self.obstacles:
             if not ob.passable and ob.position == position:
@@ -97,6 +99,8 @@ class PlayScene(Scene):
 
                 # 막힌 공간이면 코스트만 소비 (벽 제외)
                 ob = self.blocking_at(target)
+
+                # 장애물 발로 차기 (바위, 몬스터)
                 if ob:
                     cost = ob.kick(DIRECTION[name], self.is_blocked, self.player)
 
@@ -124,21 +128,27 @@ class PlayScene(Scene):
         return self
 
     def draw(self, img, pen):
+        # 1. 맵 그리기
         pen.rectangle((0, 0, W - 1, H - 1), fill = (15, 10, 20))
         self.game_map.draw(pen)
 
         pen.text((8, 10), "MOVES " + str(self.moves), fill = (255, 255, 255))
 
+        # 2. 키 그리기
         if self.player.has_key:
             self.game_map.draw_key(pen, (80, 4, 101, 25), (15, 10, 20))
 
+        # 3. 통과 가능 장애물 그리기
         for ob in self.obstacles:
             if ob.passable:
                 ob.draw(pen, self.game_map.cell_box)
+
+        # 4. 통과 불가능 장애물 그리기
         for ob in self.obstacles:
             if not ob.passable:
                 ob.draw(pen, self.game_map.cell_box)
 
+        # 5. 플레이어 그리기
         self.player.draw(pen, self.game_map.cell_box)
 
         # 스테이지 통과, 실패 시 출력

@@ -330,7 +330,7 @@ CHOSEN = [0] * len(STAGES)
 
 def shuffle_maps():
     for i in range(len(STAGES)):
-        # 0 ~ 2 중 하나 반환ㄴ
+        # 0 ~ 2 중 하나 반환
         CHOSEN[i] = random.randrange(len(STAGES[i].maps))
 
 # 게임을 켤 때 한 번 섞기

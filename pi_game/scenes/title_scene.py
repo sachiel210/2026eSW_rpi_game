@@ -26,11 +26,18 @@ class TitleScene(Scene):
                 from scenes.talk_scene import TalkScene
                 from story import PROLOGUE
                 from stages import shuffle_maps
+
+                # 맵 섞기
                 shuffle_maps()
+
+                # 프롤로그 반환
                 return TalkScene(PROLOGUE, PlayScene(0))
+            
             elif self.selected_menu == 1:
                 return StageSelectScene()
+            
             elif self.selected_menu == 2:
+                # 게임 종료
                 sys.exit()
              
         return self
